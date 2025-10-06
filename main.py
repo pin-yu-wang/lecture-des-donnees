@@ -1,5 +1,5 @@
 #### Imports et définition des variables globales
-
+import csv
 FILENAME = "listes.csv"
 
 #### Fonctions secondaires
@@ -13,15 +13,23 @@ def read_data(filename):
     Returns:
         list: le contenu du fichier (1 list par ligne)
     """
-    l = []
-    with open(filename, 'r', encoding ='utf-8') as fichier:
-        ligne = fichier.readline() # lit la premiere ligne
-        while ligne:
-            mot = ligne.strip() # Supprime les espaces et sauts de ligne en début/fin de ligne.
-            if mot:
-                l.append(mot)
-            ligne = fichier.readline()
-    return l
+    l =[]
+    with open(filename, 'r', encoding='utf-8') as fichier:
+        lecteur = csv.reader(fichier, delimiter=';')
+        for ligne in lecteur :
+            l.append([int(i) for i in ligne])
+        return l
+
+
+#    l = []
+#   with open(filename, 'r', encoding ='utf-8') as fichier:
+#        ligne = fichier.readline() # lit la premiere ligne
+#       while ligne:
+#            mot = ligne.strip() # Supprime les espaces et sauts de ligne en début/fin de ligne.
+#            if mot:
+#                l.append(mot)
+#            ligne = fichier.readline()
+#    return l
 
 def get_list_k(l, k):
     n = len(l)
@@ -77,7 +85,7 @@ def main():
         print(i, l)
     k = 37
     L = get_list_k(data, k)
-    print(f'L {L}, {get_first(L)}, {get_last(L)}, {get_max(L)}, {get_min(L)}, {get_sum(L)}')
+    print(f' {L}, {get_first(L)}, {get_last(L)}, {get_max(L)}, {get_min(L)}, {get_sum(L)}')
 
 
 if __name__ == "__main__":
